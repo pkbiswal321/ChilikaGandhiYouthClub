@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chilika Gandhi Youth Club - Serving Community with Gandhi's Ideals</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #87CEEB;
+            --light-blue: #B0E0E6;
+            --deep-blue: #4682B4;
+            --navy: #2C3E50;
+            --saffron: #FF9933;
+            --white: #FFFFFF;
+            --green: #228B22;
+            --gold: #FFD700;
+            --text-dark: #2c3e50;
+            --text-light: #6c757d;
+            --gradient-primary: linear-gradient(135deg, var(--light-blue), var(--primary-blue));
+            --gradient-secondary: linear-gradient(135deg, var(--deep-blue), var(--primary-blue));
+            --gradient-accent: linear-gradient(135deg, var(--saffron), var(--gold));
+            --navbar-height: 80px; /* Dynamic navbar height */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Global section styling for proper navbar clearance */
+        section:not(.hero) {
+            scroll-margin-top: var(--navbar-height);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--gradient-primary);
+            height: var(--navbar-height);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(135, 206, 235, 0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar.scrolled {
+            background: linear-gradient(135deg, rgba(135, 206, 235, 0.95), rgba(176, 224, 230, 0.95));
+            box-shadow: 0 2px 15px rgba(135, 206, 235, 0.4);
+        }
+
+        .navbar .container {
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            min-height: var(--navbar-height);
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--navy);
+            text-decoration: none;
+            flex-shrink: 0;
+            z-index: 1001;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .logo:hover {
+            color: var(--saffron);
+            transform: translateY(-2px);
+        }
+
+        .logo i {
+            margin-right: 8px;
+            font-size: 1.8rem;
+            color: var(--saffron);
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover i {
+            transform: scale(1.1);
+            color: var(--gold);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+
+        .nav-item {
+            margin-left: 1.5rem;
+        }
+
+        .nav-item:first-child {
+            margin-left: 0;
+        }
+
+        .nav-link {
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+            position: relative;
+            white-space: nowrap;
+            font-size: 0.95rem;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 50%;
+            background: var(--saffron);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .nav-link:hover {
+            color: var(--saffron);
+        }
+
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--navy);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .mobile-menu:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--saffron);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(135, 206, 235, 0.8), rgba(70, 130, 180, 0.8)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:%2387CEEB;stop-opacity:1" /><stop offset="100%" style="stop-color:%234682B4;stop-opacity:1" /></linearGradient><linearGradient id="water" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:%234682B4;stop-opacity:0.8" /><stop offset="50%" style="stop-color:%2387CEEB;stop-opacity:0.6" /><stop offset="100%" style="stop-color:%234682B4;stop-opacity:0.8" /></linearGradient></defs><rect width="1200" height="400" fill="url(%23sky)"/><rect y="400" width="1200" height="400" fill="url(%23water)"/><ellipse cx="200" cy="600" rx="150" ry="80" fill="%23228B22" opacity="0.7"/><ellipse cx="600" cy="580" rx="200" ry="100" fill="%23228B22" opacity="0.6"/><ellipse cx="1000" cy="620" rx="180" ry="90" fill="%23228B22" opacity="0.5"/><circle cx="1000" cy="150" r="80" fill="%23FFD700" opacity="0.8"/><path d="M0,500 Q300,450 600,500 T1200,500 L1200,800 L0,800 Z" fill="%234682B4" opacity="0.3"/></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            margin-top: var(--navbar-height);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(135, 206, 235, 0.1) 0%, transparent 50%, rgba(255, 153, 51, 0.1) 100%);
+            animation: shimmer 8s ease-in-out infinite;
+        }
+
+        .hero-content {
+            color: var(--navy);
+            max-width: 900px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out;
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(135, 206, 235, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--navy);
+            text-shadow: 2px 2px 4px rgba(135, 206, 235, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--deep-blue);
+            border: 2px solid var(--deep-blue);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 15px 30px rgba(255, 153, 51, 0.4);
+        }
+
+        /* Gandhi Quote Section */
+        .gandhi-quote {
+            background: var(--gradient-secondary);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gandhi-quote::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        .quote-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .quote-text {
+            font-size: 2.5rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .quote-author {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            color: var(--gold);
+        }
+
+        /* President Section */
+        .president {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #f8fdff, #e8f4f8);
+            position: relative;
+        }
+
+        .president::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="10" cy="10" r="2" fill="%2387CEEB" opacity="0.1"/><circle cx="90" cy="20" r="1.5" fill="%234682B4" opacity="0.1"/><circle cx="30" cy="80" r="1" fill="%2387CEEB" opacity="0.1"/><circle cx="70" cy="90" r="2.5" fill="%234682B4" opacity="0.1"/></svg>');
+            background-size: 100px 100px;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .president-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .president-image {
+            text-align: center;
+            position: relative;
+        }
+
+        .president-photo {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid var(--primary-blue);
+            box-shadow: 0 20px 40px rgba(135, 206, 235, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .president-photo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px rgba(135, 206, 235, 0.4);
+        }
+
+        .president-info {
+            padding: 2rem;
+        }
+
+        .president-name {
+            font-size: 3rem;
+            color: var(--deep-blue);
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .president-title {
+            font-size: 1.5rem;
+            color: var(--saffron);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .president-description {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+        }
+
+        .president-contact {
+            background: rgba(135, 206, 235, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 5px solid var(--saffron);
+        }
+
+        .president-contact .contact-item {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            color: var(--deep-blue);
+            font-weight: 600;
+        }
+
+        .president-contact .contact-item i {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: var(--saffron);
+            width: 25px;
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #f8fdff, #e8f4f8);
+            position: relative;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="10" cy="10" r="2" fill="%2387CEEB" opacity="0.1"/><circle cx="90" cy="20" r="1.5" fill="%234682B4" opacity="0.1"/><circle cx="30" cy="80" r="1" fill="%2387CEEB" opacity="0.1"/><circle cx="70" cy="90" r="2.5" fill="%234682B4" opacity="0.1"/></svg>');
+            background-size: 100px 100px;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-text h2 {
+            font-size: 3rem;
+            color: var(--deep-blue);
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .about-text h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-accent);
+            border-radius: 2px;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            text-align: center;
+            position: relative;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .about-image i {
+            font-size: 12rem;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: float 3s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Programs Section */
+        .programs {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--white), #f0f8ff);
+            position: relative;
+        }
+
+        .programs::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path d="M20,100 Q100,20 180,100 T20,100" fill="none" stroke="%2387CEEB" stroke-width="2" opacity="0.1"/><path d="M100,20 Q180,100 100,180 T100,20" fill="none" stroke="%234682B4" stroke-width="2" opacity="0.1"/></svg>');
+            background-size: 200px 200px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            color: var(--deep-blue);
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient-accent);
+            border-radius: 2px;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .program-card {
+            background: linear-gradient(135deg, var(--white), #f8fdff);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(135, 206, 235, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .program-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(135, 206, 235, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .program-card:hover::before {
+            left: 100%;
+        }
+
+        .program-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(135, 206, 235, 0.3);
+        }
+
+        .program-card i {
+            font-size: 4rem;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .program-card h3 {
+            font-size: 1.6rem;
+            color: var(--deep-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .program-card p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        /* Events Section */
+        .events {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #e8f4f8, #d0ebf0);
+            position: relative;
+        }
+
+        .events::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,10 60,40 90,40 68,58 78,88 50,70 22,88 32,58 10,40 40,40" fill="%23FFD700" opacity="0.1"/></svg>');
+            background-size: 150px 150px;
+            animation: twinkle 10s ease-in-out infinite;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(135, 206, 235, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-accent);
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(135, 206, 235, 0.3);
+        }
+
+        .event-date {
+            background: var(--gradient-primary);
+            color: var(--navy);
+            padding: 1.5rem;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .event-date::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid var(--primary-blue);
+        }
+
+        .event-content {
+            padding: 2rem;
+        }
+
+        .event-title {
+            font-size: 1.4rem;
+            color: var(--deep-blue);
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .event-description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .event-location {
+            color: var(--saffron);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Impact Section */
+        .impact {
+            padding: 6rem 0;
+            background: var(--gradient-secondary);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .impact::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #f8fdff, #e8f4f8);
+            position: relative;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .gallery-item {
+            background: var(--gradient-primary);
+            aspect-ratio: 4/3;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(135, 206, 235, 0.8), rgba(70, 130, 180, 0.8));
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 0.6;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item i {
+            font-size: 4rem;
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: all 0.3s ease;
+            z-index: 3;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        /* Photo Gallery Section */
+        .photo-gallery {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #ffffff, #f0f8ff);
+            position: relative;
+        }
+
+        .photo-gallery::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1" fill="%2387CEEB" opacity="0.1"/><circle cx="80" cy="80" r="1.5" fill="%234682B4" opacity="0.1"/><circle cx="40" cy="60" r="1" fill="%2387CEEB" opacity="0.1"/></svg>');
+            background-size: 150px 150px;
+            animation: float 25s ease-in-out infinite;
+        }
+
+        .photo-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .photo-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 15px 40px rgba(135, 206, 235, 0.2);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .photo-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(135, 206, 235, 0.3);
+        }
+
+        .gallery-photo {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: all 0.4s ease;
+        }
+
+        .photo-item:hover .gallery-photo {
+            transform: scale(1.1);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--deep-blue), var(--primary-blue));
+            color: white;
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0,50 Q25,25 50,50 T100,50" fill="none" stroke="white" stroke-width="1" opacity="0.1"/><path d="M0,75 Q25,50 50,75 T100,75" fill="none" stroke="white" stroke-width="1" opacity="0.1"/></svg>');
+            background-size: 200px 200px;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-info h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: var(--gold);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .contact-item i {
+            font-size: 1.8rem;
+            margin-right: 1.5rem;
+            color: var(--gold);
+            width: 30px;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--text-dark);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            background: white;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--navy);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-text {
+            flex: 1;
+        }
+
+        .footer-text p {
+            margin-bottom: 0.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(135, 206, 235, 0.2);
+        }
+
+        .social-links a:hover {
+            color: var(--gold);
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--gradient-accent);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 10px 25px rgba(255, 153, 51, 0.3);
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 35px rgba(255, 153, 51, 0.5);
+        }
+
+        .scroll-top.show {
+            display: flex;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes shimmer {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .nav-item {
+                margin-left: 1.2rem;
+            }
+
+            .nav-link {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .nav-item {
+                margin-left: 1rem;
+            }
+
+            .nav-link {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .mobile-menu {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: var(--navbar-height);
+                flex-direction: column;
+                background: var(--gradient-primary);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(135, 206, 235, 0.3);
+                padding: 2rem 0;
+                backdrop-filter: blur(10px);
+                height: calc(100vh - var(--navbar-height));
+                overflow-y: auto;
+                z-index: 999;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-item {
+                margin: 1.5rem 0;
+            }
+
+            .nav-item:first-child {
+                margin-top: 1.5rem;
+            }
+
+            .nav-link {
+                font-size: 1.2rem;
+                padding: 1rem 0;
+                display: block;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            .logo i {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --navbar-height: 70px;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background: var(--gradient-primary);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(135, 206, 235, 0.3);
+                padding: 2rem 0;
+                backdrop-filter: blur(10px);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-item {
+                margin: 1.5rem 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-content {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 3rem;
+            }
+
+            .president-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 3rem;
+            }
+
+            .president-photo {
+                width: 250px;
+                height: 250px;
+            }
+
+            .president-name {
+                font-size: 2.5rem;
+            }
+
+            .president-title {
+                font-size: 1.3rem;
+            }
+
+            .president-description {
+                font-size: 1.1rem;
+            }
+
+            .about-image i {
+                font-size: 8rem;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .quote-text {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .programs-grid,
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .impact-stats {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .photo-gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .gallery-photo {
+                height: 250px;
+            }
+        }
+ 
+        @media (max-width: 480px) {
+            :root {
+                --navbar-height: 60px;
+            }
+
+            .logo {
+                font-size: 1.1rem;
+            }
+
+            .logo i {
+                font-size: 1.5rem;
+                margin-right: 8px;
+            }
+
+            .mobile-menu {
+                font-size: 1.3rem;
+                padding: 0.3rem;
+            }
+
+            .nav-link {
+                font-size: 1.1rem;
+            }
+
+            .nav-item {
+                margin: 1rem 0;
+            }
+
+            .hero {
+                padding: 2rem 0;
+                height: calc(100vh - var(--navbar-height));
+                margin-top: var(--navbar-height);
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content {
+                padding: 1.5rem;
+                margin: 0.5rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .program-card,
+            .event-card {
+                margin: 0 10px;
+            }
+
+            .contact-form {
+                padding: 2rem;
+            }
+
+            .about-text h2,
+            .contact-info h2 {
+                font-size: 2rem;
+            }
+
+            .president-photo {
+                width: 200px;
+                height: 200px;
+            }
+
+            .president-name {
+                font-size: 2rem;
+            }
+
+            .president-title {
+                font-size: 1.1rem;
+            }
+
+            .stat-number {
+                font-size: 3rem;
+            }
+
+            .quote-text {
+                font-size: 1.4rem;
+            }
+
+            .photo-gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                margin-top: 2rem;
+            }
+
+            .gallery-photo {
+                height: 220px;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <a href="#home" class="logo">
+                    <i class="fas fa-dove"></i>
+                    Chilika Gandhi Youth Club
+                </a>
+                <ul class="nav-menu" id="nav-menu">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#about" class="nav-link">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#programs" class="nav-link">Programs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#events" class="nav-link">Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#impact" class="nav-link">Impact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#gallery" class="nav-link">Our Journey</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#photo-gallery" class="nav-link">Photos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#president" class="nav-link">President</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#contact" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+                <button class="mobile-menu" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Chilika Gandhi Youth Club</h1>
+                <p>Inspiring youth through Gandhi's principles of truth, non-violence, and service to humanity. Preserving the pristine beauty of Chilika Lake while building a sustainable future for our community through collective action and Gandhian values.</p>
+                <div class="cta-buttons">
+                    <a href="#events" class="btn btn-primary">
+                        <i class="fas fa-calendar-alt"></i>
+                        Upcoming Events
+                    </a>
+                    <a href="#programs" class="btn btn-secondary">
+                        <i class="fas fa-info-circle"></i>
+                        Our Programs
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gandhi Quote Section -->
+    <section class="gandhi-quote">
+        <div class="container">
+            <div class="quote-content">
+                <p class="quote-text">"Be the change that you wish to see in the world."</p>
+                <p class="quote-author">- Mahatma Gandhi</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Our Mission</h2>
+                    <p>The Chilika Gandhi Youth Club stands as a beacon of hope and transformation in the beautiful Chilika Lake region of Odisha. We are a vibrant community organization deeply rooted in Mahatma Gandhi's timeless principles of truth (Satya), non-violence (Ahimsa), and selfless service (Seva).</p>
+                    <p>Our connection to Gandhi's teachings runs deep in our organizational DNA. We believe that true change begins from within and radiates outward to transform communities. Through Gandhi study circles, we explore his philosophy and apply his teachings to modern challenges facing our lakeside community.</p>
+                    <p>Located in the breathtaking Chilika Lake region - India's largest coastal lagoon and a biodiversity hotspot - we understand our responsibility as guardians of this precious ecosystem. Our mission extends beyond community service to environmental stewardship, ensuring that future generations inherit a thriving, sustainable environment.</p>
+                    <p>We empower young minds to become catalysts for positive change, fostering leadership, cultural preservation, and social harmony. Through our diverse programs and activities, we create opportunities for youth to develop personally while contributing meaningfully to society.</p>
+                </div>
+                <div class="about-image">
+                    <i class="fas fa-hands-helping"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="programs" id="programs">
+        <div class="container">
+            <h2 class="section-title">Our Programs</h2>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Community Service</h3>
+                    <p>Dedicated outreach programs serving over 50 villages around Chilika Lake. We organize regular health camps, elder care initiatives, and support systems for underprivileged families. Our volunteers work tirelessly to address basic needs and improve quality of life in rural communities.</p>
+                </div>
+                <div class="program-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Environmental Conservation</h3>
+                    <p>Comprehensive lake preservation initiatives including 25+ successful clean-up drives, mangrove restoration projects, and wildlife protection programs. We collaborate with local authorities and environmentalists to maintain Chilika's delicate ecosystem and biodiversity.</p>
+                </div>
+                <div class="program-card">
+                    <i class="fas fa-book-open"></i>
+                    <h3>Gandhi Study Circles</h3>
+                    <p>Weekly discussion groups exploring Gandhi's philosophy, teachings, and their practical applications in modern life. We study texts like 'My Experiments with Truth' and relate Gandhian principles to contemporary challenges facing youth and society.</p>
+                </div>
+                <div class="program-card">
+                    <i class="fas fa-music"></i>
+                    <h3>Cultural Activities</h3>
+                    <p>Rich cultural programs celebrating Odishan heritage through traditional festivals, folk performances, classical music, and dance. We organize cultural exchanges, art workshops, and heritage preservation initiatives that keep our traditions alive for future generations.</p>
+                </div>
+                <div class="program-card">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>Leadership Development</h3>
+                    <p>Comprehensive leadership training programs designed to nurture young leaders. We provide mentorship, public speaking opportunities, project management skills, and character building activities based on Gandhi's leadership philosophy and personal transformation.</p>
+                </div>
+                <div class="program-card">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Educational Workshops</h3>
+                    <p>Skills-based learning programs including digital literacy, vocational training, and academic support for 500+ students. We bridge educational gaps and provide practical knowledge that empowers youth with employable skills and entrepreneurial opportunities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events" id="events">
+        <div class="container">
+            <h2 class="section-title">Upcoming Events</h2>
+            <div class="events-grid">
+                <div class="event-card">
+                    <div class="event-date">August 30, 2025</div>
+                    <div class="event-content">
+                        <h3 class="event-title">Ganesh Puja Festival</h3>
+                        <p class="event-description">Grand celebration of Lord Ganesha with traditional ceremonies, community participation, cultural performances, and eco-friendly decorations promoting environmental consciousness during festivals.</p>
+                        <div class="event-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Chilika Lake Community Center
+                        </div>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-date">September 5, 2025</div>
+                    <div class="event-content">
+                        <h3 class="event-title">Blood Donation Camp</h3>
+                        <p class="event-description">Life-saving blood donation drive organized in partnership with leading hospitals and medical institutions. Join us in this noble cause to serve humanity and save precious lives in our community.</p>
+                        <div class="event-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Club Premises, Brahmandeo
+                        </div>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-date">October 2, 2025</div>
+                    <div class="event-content">
+                        <h3 class="event-title">Gandhi Jayanti Celebration</h3>
+                        <p class="event-description">Sacred commemoration of Mahatma Gandhi's birth anniversary featuring prayer meetings, inspirational speeches, cultural programs, community service activities, and pledge ceremonies for peace and non-violence.</p>
+                        <div class="event-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Gandhi Memorial Park
+                        </div>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-date">October 8, 2025</div>
+                    <div class="event-content">
+                        <h3 class="event-title">Durga Puja Celebration 2025</h3>
+                        <p class="event-description">Spectacular Durga Puja festivities with magnificent decorations, elaborate cultural programs, traditional rituals, community feasts, and artistic performances celebrating the divine feminine power.</p>
+                        <div class="event-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Brahmandeo Durga Puja Mandap
+                        </div>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-date">November 1, 2025</div>
+                    <div class="event-content">
+                        <h3 class="event-title">Kali Puja Celebration</h3>
+                        <p class="event-description">Traditional Kali Puja celebration with night-long festivities, classical cultural performances, devotional programs, and community participation in honoring the divine mother goddess.</p>
+                        <div class="event-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Local Kali Temple Complex
+                        </div>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-date">December 15, 2025</div>
+                    <div class="event-content">
+                        <h3 class="event-title">Chilika Lake Clean-up Drive</h3>
+                        <p class="event-description">Massive environmental conservation initiative bringing together hundreds of volunteers to preserve Chilika's pristine beauty, protect wildlife habitats, and maintain the ecological balance of our precious lagoon.</p>
+                        <div class="event-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Chilika Lake Shoreline
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact" id="impact">
+        <div class="container">
+            <h2 class="section-title">Our Impact</h2>
+            <p style="text-align: center; font-size: 1.3rem; margin-bottom: 2rem; opacity: 0.9;">Measuring our commitment to community service and environmental stewardship</p>
+            <div class="impact-stats">
+                <div class="stat-card">
+                    <span class="stat-number">50+</span>
+                    <p class="stat-label">Villages Served</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">25+</span>
+                    <p class="stat-label">Clean-up Drives Completed</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">500+</span>
+                    <p class="stat-label">Students Educated</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">1000+</span>
+                    <p class="stat-label">Lives Touched</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Our Journey in Action</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <i class="fas fa-users"></i>
+                    <div class="gallery-caption">
+                        <h4>Community Service</h4>
+                        <p>Volunteers serving rural communities</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <i class="fas fa-water"></i>
+                    <div class="gallery-caption">
+                        <h4>Lake Clean-up</h4>
+                        <p>Environmental conservation efforts</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div class="gallery-caption">
+                        <h4>Educational Programs</h4>
+                        <p>Teaching and learning initiatives</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <i class="fas fa-music"></i>
+                    <div class="gallery-caption">
+                        <h4>Cultural Events</h4>
+                        <p>Traditional festivals and celebrations</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <i class="fas fa-seedling"></i>
+                    <div class="gallery-caption">
+                        <h4>Tree Plantation</h4>
+                        <p>Green initiatives and sustainability</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <i class="fas fa-heart"></i>
+                    <div class="gallery-caption">
+                        <h4>Health Camps</h4>
+                        <p>Medical assistance and awareness</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section class="photo-gallery" id="photo-gallery">
+        <div class="container">
+            <h2 class="section-title">Photo Gallery</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 3rem; color: var(--text-light);">Capturing moments of our community service, environmental conservation, and cultural celebrations</p>
+            <div class="photo-gallery-grid">
+                <div class="photo-item">
+                    <img src="image/1.png" alt="Chilika Gandhi Youth Club Activity 1" class="gallery-photo">
+                </div>
+                <div class="photo-item">
+                    <img src="image/2.png" alt="Chilika Gandhi Youth Club Activity 2" class="gallery-photo">
+                </div>
+                <div class="photo-item">
+                    <img src="image/3.png" alt="Chilika Gandhi Youth Club Activity 3" class="gallery-photo">
+                </div>
+                <div class="photo-item">
+                    <img src="image/4.png" alt="Chilika Gandhi Youth Club Activity 4" class="gallery-photo">
+                </div>
+                <div class="photo-item">
+                    <img src="image/5.png" alt="Chilika Gandhi Youth Club Activity 5" class="gallery-photo">
+                </div>
+                <div class="photo-item">
+                    <img src="image/6.png" alt="Chilika Gandhi Youth Club Activity 6" class="gallery-photo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- President Section -->
+    <section class="president" id="president">
+        <div class="container">
+            <h2 class="section-title">Our President</h2>
+            <div class="president-content">
+                <div class="president-image">
+                    <img src="image/sarbes.png" alt="President Sarbeswar Biswal" class="president-photo">
+                </div>
+                <div class="president-info">
+                    <h3 class="president-name">Sarbeswar Biswal</h3>
+                    <p class="president-title">President</p>
+                    <p class="president-description">Leading our organization with dedication and vision, committed to serving the community through Gandhi's principles of truth, non-violence, and selfless service. Under his guidance, our club continues to make a meaningful impact in the Chilika Lake region.</p>
+                    <div class="president-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 8249329155</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2>Get In Touch</h2>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Brahmandeo, Krushnaprasad, Puri, Odisha - 752032</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 82493 29155</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@chilikagandhiyouthclub.org</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Open: Monday - Saturday, 9:00 AM - 6:00 PM</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-water"></i>
+                        <span>Serving the beautiful Chilika Lake region</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-dove"></i>
+                        <span>Guided by Gandhi's principles of truth and service</span>
+                    </div>
+                </div>
+                <form class="contact-form" id="contact-form">
+                    <h3 style="margin-bottom: 2rem; color: var(--gold); text-align: center;">Send us a Message</h3>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" placeholder="Enter message subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-text">
+                    <p>&copy; 2025 Chilika Gandhi Youth Club. All rights reserved.</p>
+                    <p>Serving humanity through Gandhi's principles | Preserving Chilika's natural beauty</p>
+                    <p>Empowering youth, transforming communities, protecting environment</p>
+                </div>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scroll-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Loading screen
+        window.addEventListener('load', function() {
+            const loading = document.getElementById('loading');
+            setTimeout(() => {
+                loading.classList.add('fade-out');
+                setTimeout(() => {
+                    loading.style.display = 'none';
+                }, 500);
+            }, 1500);
+        });
+
+        // Mobile menu toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileMenu.addEventListener('click', function() {
+            const icon = this.querySelector('i');
+            navMenu.classList.toggle('active');
+            
+            if (navMenu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                const icon = mobileMenu.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const navbarHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--navbar-height'));
+                    const offsetTop = target.offsetTop - navbarHeight;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scroll-top');
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 500) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Contact form submission
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const formObject = {};
+            formData.forEach((value, key) => {
+                formObject[key] = value;
+            });
+
+            // Simulate form submission
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                alert('Thank you for your message! We will get back to you soon.');
+                this.reset();
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+        });
+
+        // Counter animation for impact section
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200;
+
+            counters.forEach(counter => {
+                const animate = () => {
+                    const value = +counter.getAttribute('data-target') || +counter.innerText.replace('+', '');
+                    const data = +counter.innerText.replace('+', '');
+
+                    const time = value / speed;
+                    
+                    if (data < value) {
+                        counter.innerText = Math.ceil(data + time) + '+';
+                        setTimeout(animate, 1);
+                    } else {
+                        counter.innerText = value + '+';
+                    }
+                }
+                
+                // Store original value
+                counter.setAttribute('data-target', counter.innerText.replace('+', ''));
+                counter.innerText = '0+';
+                animate();
+            });
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                    
+                    // Trigger counter animation for impact section
+                    if (entry.target.classList.contains('impact-stats')) {
+                        animateCounters();
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.program-card, .event-card, .stat-card, .gallery-item, .photo-item, .contact-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Special observer for impact stats
+        const impactStats = document.querySelector('.impact-stats');
+        if (impactStats) {
+            observer.observe(impactStats);
+        }
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.5;
+            const hero = document.querySelector('.hero');
+            if (hero && scrolled < hero.offsetHeight) {
+                hero.style.backgroundPosition = `center ${rate}px`;
+            }
+        });
+
+        // Dynamic year update
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentYear = new Date().getFullYear();
+            const yearElements = document.querySelectorAll('.current-year');
+            yearElements.forEach(el => {
+                el.textContent = currentYear;
+            });
+        });
+    </script>
+</body>
+</html>
